@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Rasmalai: Games for Couples</title>
+  <meta name="description" content="Play intimate, fun, and connecting games with your partner on Rasmalai. Sync or Sink, Daily Questions, Connect Four, and more.">
+  <link rel="icon" type="image/svg+xml" href="./assets/branding/rasmalai.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=53.0">
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="website-wrapper" id="app-chassis">
+
+    <div class="app-screen">
+
+      <header class="app-header">
+        <div class="header-left">
+          <div class="rasmalai-brand" id="header-logo" title="Rasmalai: Games for Couples">
+            <img src="./assets/branding/rasmalai_logo.png" alt="Rasmalai: Games for Couples" class="rasmalai-brand-img">
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Main Navigation">
+          <button class="desktop-nav-link nav-item" data-tab="home" title="Mini-Games & Quests">
+            <div class="nav-icon-wrap">
+              <svg class="kulfi-icon icon-gamepad" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            </div>
+            <span>Games Hub</span>
+          </button>
+          <button class="desktop-nav-link nav-item" data-tab="chat" title="Couple Chat & Whispers">
+            <div class="nav-icon-wrap">
+              <svg class="kulfi-icon icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+              <span class="nav-badge" id="nav-chat-badge" style="display: none;"></span>
+            </div>
+            <span>Couple Chat</span>
+          </button>
+          <button class="desktop-nav-link nav-item" data-tab="notifications" title="Partner Alerts & Notifications">
+            <div class="nav-icon-wrap">
+              <svg class="kulfi-icon icon-bell" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+              <span class="nav-badge" id="nav-notif-badge" style="display: none;"></span>
+            </div>
+            <span>Alerts</span>
+          </button>
+          <button class="desktop-nav-link nav-item" data-tab="moments" title="Shared Memories">
+            <div class="nav-icon-wrap">
+              <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <span>Moments</span>
+          </button>
+          <button class="desktop-nav-link nav-item" data-tab="profile" title="Our Space & Intimacy">
+            <div class="nav-icon-wrap">
+              <svg class="kulfi-icon icon-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <span>Our Space</span>
+          </button>
+        </nav>
+
+        <div class="header-right">
+          <div id="header-presence-indicator" class="presence-badge offline" title="Partner Live Status">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; display: inline-block;"></span>
+            <span id="header-presence-text">Waiting for Partner</span>
+          </div>
+          <div class="streak-pill" id="header-streak-pill" title="Daily Couple Connection Streak" style="display: none;">
+            <span class="streak-icon"><svg class="kulfi-icon icon-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 23c-4.97 0-9-3.58-9-8 0-3.62 2.65-6.84 4.5-9.5.37-.53 1.12-.66 1.63-.27.2.15.33.37.37.62.36 2.38 1.83 4.15 3.5 4.15 1.5 0 2.5-1.5 2-3.5-.18-.73.4-1.5 1.17-1.5.35 0 .69.15.93.4 2.45 2.56 3.9 6.07 3.9 9.6 0 4.42-4.03 8-9 8z"/></svg></span>
+            <span id="header-streak-count">0</span>
+            <span>Days</span>
+          </div>
+          <button class="sound-btn utility-btn" id="btn-notifications-shortcut" aria-label="View notifications" title="View Notifications" style="position: relative;">
+            <svg class="kulfi-icon icon-bell" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+            <span class="nav-badge" id="header-notif-badge" style="display: none;"></span>
+          </button>
+          <button class="sound-btn utility-btn" id="btn-header-voice-call" aria-label="Start Voice Call with Partner" title="Start P2P Voice Call" style="color: #6ee7b7;">
+            <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.44-5.15-3.75-6.59-6.59l1.97-1.57c.28-.28.37-.68.25-1.02A11.36 11.36 0 0 1 8.5 4.3c0-.55-.45-1-1-1H4.11c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-.43z"/></svg>
+          </button>
+          <button class="sound-btn utility-btn" id="btn-header-video-call" aria-label="Start Video Call with Partner" title="Start FaceTime Video Call" style="color: var(--accent-warm);">
+            <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+          </button>
+          <button class="sound-btn utility-btn" id="btn-toggle-sound" aria-label="Toggle Sound Effects" title="Toggle Sound"><svg class="kulfi-icon icon-sound" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+          <button class="avatar-pill-btn" id="btn-profile-shortcut" title="Couple Profile" style="display: none;">
+            <img src="./assets/characters/pairing_user_avatar.png" class="avatar-mini" id="header-avatar-user" alt="Profile">
+            <span id="header-couple-names">Create Space</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="toast-notification-banner" class="toast-banner" style="display: none;">
+        <div class="toast-icon" id="toast-icon"><svg class="kulfi-icon icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <div class="toast-content">
+          <div class="toast-title" id="toast-title">New Whisper</div>
+          <div class="toast-body" id="toast-body">Message preview...</div>
+        </div>
+        <div class="toast-actions">
+          <button type="button" class="toast-action-btn" id="toast-action-btn">Reply</button>
+          <button type="button" class="toast-close-btn" id="toast-close-btn" aria-label="Dismiss">&times;</button>
+        </div>
+      </div>
+
+      <script>
+        (function() {
+          if (window.location.search && window.location.search.includes('invite=')) {
+            document.addEventListener('DOMContentLoaded', function() {
+              var heroView = document.getElementById('view-hero');
+              var createCard = document.getElementById('hero-create-space-card');
+              var guestCard = document.getElementById('hero-guest-claim-card');
+              if (heroView) heroView.style.display = 'block';
+              if (createCard) createCard.style.display = 'none';
+              if (guestCard) guestCard.style.display = 'block';
+            });
+          }
+        })();
+</script>
+
+      <section class="content-scroll view-tab" id="view-hero">
+        <div class="site-container hero-layout-grid">
+
+          <div class="hero-left-col">
+            <div class="hero-brand-badge mb-2">
+              <span class="spotlight-badge" style="background: rgba(244, 162, 97, 0.12); color: #f4a261; font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(244, 162, 97, 0.28);">
+                <svg viewBox="0 0 24 24" fill="none" style="width: 15px; height: 15px; display: inline-block; vertical-align: middle;" aria-hidden="true">
+                  <path d="M8 2C8 5.5 5.5 8 2 8C5.5 8 8 10.5 8 14C8 10.5 10.5 8 14 8C10.5 8 8 5.5 8 2Z" fill="#f4a261"/>
+                  <path d="M16 11C16 13 14.5 14.5 12.5 14.5C14.5 14.5 16 16 16 18C16 16 17.5 14.5 19.5 14.5C17.5 14.5 16 13 16 11Z" fill="#f4a261"/>
+                  <circle cx="17" cy="5" r="1.2" fill="#f4a261"/>
+                  <circle cx="4" cy="17" r="1" fill="#f4a261"/>
+                </svg>
+                A Little World for Two
+              </span>
+            </div>
+
+            <h1 class="hero-main-title" style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span>Your Little World, Made for Two</span>
+              <svg viewBox="0 0 40 30" fill="none" style="width: 34px; height: 26px; display: inline-block; vertical-align: -3px; filter: drop-shadow(0 2px 8px rgba(255, 117, 143, 0.45));" aria-label="Intertwined Hearts">
+                <path d="M13 7C10.5 4 6.5 4.5 4.2 7C2 9.5 2 13.5 5.5 17.5L13 24.5L20.5 17.5C24 13.5 24 9.5 21.8 7C19.5 4.5 15.5 4 13 7Z" stroke="#ff758f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 117, 143, 0.1)"/>
+                <path d="M25 6C22.6 3.2 18.8 3.7 16.8 6C14.8 8.3 14.8 12.1 18 15.8L25 22.5L32 15.8C35.2 12.1 35.2 8.3 33.2 6C31.2 3.7 27.4 3.2 25 6Z" stroke="#ffa5b8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 165, 184, 0.12)"/>
+              </svg>
+            </h1>
+            <p class="hero-main-desc">
+              Play cute games, share little secrets, and make everyday moments special — just the two of you.
+            </p>
+
+            <div class="hero-badges-row" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;">
+              <span class="badge round-badge" style="font-size: 12.5px; font-weight: 600; padding: 7px 16px; border-radius: 9999px; background: rgba(167, 201, 178, 0.16); border: 1px solid rgba(167, 201, 178, 0.35); color: #b7e4c7; display: inline-flex; align-items: center; gap: 7px;">
+                <svg viewBox="0 0 20 20" fill="none" style="width: 15px; height: 15px; display: inline-block; vertical-align: middle;"><rect x="4" y="8" width="12" height="10" rx="3" stroke="#b7e4c7" stroke-width="1.8"/><path d="M7 8V5.5C7 3.8 8.3 2.5 10 2.5C11.7 2.5 13 3.8 13 5.5V8" stroke="#b7e4c7" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="12.5" r="1.2" fill="#b7e4c7"/><path d="M10 13.5V15" stroke="#b7e4c7" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Just for the Two of You</span>
+              </span>
+              <span class="badge round-badge" style="font-size: 12.5px; font-weight: 600; padding: 7px 16px; border-radius: 9999px; background: rgba(254, 215, 170, 0.16); border: 1px solid rgba(254, 215, 170, 0.35); color: #fed7aa; display: inline-flex; align-items: center; gap: 7px;">
+                <svg viewBox="0 0 20 20" fill="none" style="width: 15px; height: 15px; display: inline-block; vertical-align: middle;"><path d="M11 2L5 11H10L9 18L15 9H10L11 2Z" stroke="#fed7aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="rgba(254, 215, 170, 0.2)"/></svg>
+                <span>Play Together</span>
+              </span>
+              <span class="badge round-badge" style="font-size: 12.5px; font-weight: 600; padding: 7px 16px; border-radius: 9999px; background: rgba(216, 180, 254, 0.16); border: 1px solid rgba(216, 180, 254, 0.35); color: #e9d5ff; display: inline-flex; align-items: center; gap: 7px;">
+                <svg viewBox="0 0 20 20" fill="none" style="width: 15px; height: 15px; display: inline-block; vertical-align: middle;"><circle cx="10" cy="10" r="8" stroke="#e9d5ff" stroke-width="1.6"/><path d="M10 13.2L6.8 10C5.8 9 5.8 7.5 6.8 6.5C7.8 5.5 9.2 5.5 10 6.4C10.8 5.5 12.2 5.5 13.2 6.5C14.2 7.5 14.2 9 13.2 10L10 13.2Z" stroke="#e9d5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(233, 213, 255, 0.25)"/></svg>
+                <span>Your Own Little Space</span>
+              </span>
+            </div>
+
+            <div id="hero-create-space-card" class="compare-box hero-form-card">
+
+              <div class="hero-clean-header">
+                <p class="hero-clean-kicker">YOUR LITTLE WORLD STARTS HERE</p>
+                <h2 class="hero-clean-title">Create your couple space</h2>
+                <p class="hero-clean-subtitle">Just a few details to bring you two together.</p>
+              </div>
+
+              <div class="hero-clean-tabs" role="tablist" aria-label="Couple space options">
+                <button type="button" id="tab-hero-create" role="tab" aria-selected="true" aria-controls="hero-pane-create" class="hero-clean-tab active">
+                  <span>Create space</span>
+                </button>
+                <button type="button" id="tab-hero-join" role="tab" aria-selected="false" aria-controls="hero-pane-join" class="hero-clean-tab">
+                  <span>Join with a link</span>
+                </button>
+              </div>
+
+              <div id="hero-pane-create" role="tabpanel" aria-labelledby="tab-hero-create">
+
+                <div id="hero-avatar-picker-slot">
+                  <div class="avatar-picker-wrap" id="hero-avatar-picker-container">
+                    <div class="avatar-picker-header">
+                      <span class="avatar-picker-title">Choose your avatar</span>
+                      <span class="avatar-picker-count" id="hero-avatar-picker-container-count">1 of 10</span>
+                    </div>
+                    <p class="avatar-picker-subtitle">Pick the little character that feels like you.</p>
+                    <input type="hidden" id="hero-selected-avatar-input" value="Cheerful Felt Hoodie Avatar.png">
+                    <div class="avatar-grid-selector">
+                      <button type="button" class="avatar-option-btn selected" onclick="selectHeroAvatar(this)" data-avatar-file="Cheerful Felt Hoodie Avatar.png" title="Cozy Hoodie Boy" aria-label="Cozy Hoodie Boy">
+                        <img src="/avatar/Cheerful%20Felt%20Hoodie%20Avatar.png" class="avatar-option-img" alt="Cozy Hoodie Boy">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Joyful Felt Girl Badge.png" title="Joyful Girl" aria-label="Joyful Girl">
+                        <img src="/avatar/Joyful%20Felt%20Girl%20Badge.png" class="avatar-option-img" alt="Joyful Girl">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Cute Plush Heart Gesture Avatar.png" title="Heart Gesture Boy" aria-label="Heart Gesture Boy">
+                        <img src="/avatar/Cute%20Plush%20Heart%20Gesture%20Avatar.png" class="avatar-option-img" alt="Heart Gesture Boy">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Needle-Felt Heart Gesture Avatar.png" title="Heart Gesture Girl" aria-label="Heart Gesture Girl">
+                        <img src="/avatar/Needle-Felt%20Heart%20Gesture%20Avatar.png" class="avatar-option-img" alt="Heart Gesture Girl">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Cute Felt Boy Avatar Badge.png" title="Finger Heart Boy" aria-label="Finger Heart Boy">
+                        <img src="/avatar/Cute%20Felt%20Boy%20Avatar%20Badge.png" class="avatar-option-img" alt="Finger Heart Boy">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Plush Finger-Heart Avatar Badge.png" title="Finger Heart Girl" aria-label="Finger Heart Girl">
+                        <img src="/avatar/Plush%20Finger-Heart%20Avatar%20Badge.png" class="avatar-option-img" alt="Finger Heart Girl">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Plush Boy Peace Sign Avatar (1).png" title="Peace Sign Boy" aria-label="Peace Sign Boy">
+                        <img src="/avatar/Plush%20Boy%20Peace%20Sign%20Avatar%20(1).png" class="avatar-option-img" alt="Peace Sign Boy">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Winking Plush Avatar Badge.png" title="Peace Sign Girl" aria-label="Peace Sign Girl">
+                        <img src="/avatar/Winking%20Plush%20Avatar%20Badge.png" class="avatar-option-img" alt="Peace Sign Girl">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Cheerful Plush Boy Thumbs-Up Badge.png" title="Thumbs Up Boy" aria-label="Thumbs Up Boy">
+                        <img src="/avatar/Cheerful%20Plush%20Boy%20Thumbs-Up%20Badge.png" class="avatar-option-img" alt="Thumbs Up Boy">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                      <button type="button" class="avatar-option-btn" onclick="selectHeroAvatar(this)" data-avatar-file="Cheerful Felt Girl Waving Badge.png" title="Waving Girl" aria-label="Waving Girl">
+                        <img src="/avatar/Cheerful%20Felt%20Girl%20Waving%20Badge.png" class="avatar-option-img" alt="Waving Girl">
+                        <span class="avatar-selected-check">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                      </button>
+                    </div>
+                    <p class="hero-avatar-selected-note" id="hero-avatar-selected-status">Selected: Your first avatar</p>
+                  </div>
+                  <script>
+                    window.selectHeroAvatar = function(btn) {
+                      const container = btn.closest('.avatar-grid-selector');
+                      if (!container) return;
+                      container.querySelectorAll('.avatar-option-btn').forEach(b => b.classList.remove('selected'));
+                      btn.classList.add('selected');
+                      const input = document.getElementById('hero-selected-avatar-input');
+                      if (input) input.value = btn.dataset.avatarFile;
+                      const statusEl = document.getElementById('hero-avatar-selected-status') || document.getElementById('hero-avatar-picker-container-status');
+                      if (statusEl) {
+                        statusEl.textContent = btn.title ? `Selected: ${btn.title}` : 'Selected: Your first avatar';
+                      }
+                      if (window.sounds && typeof window.sounds.playPop === 'function') {
+                        window.sounds.playPop();
+                      }
+                      if (window.kulfiApp && window.kulfiApp.state && window.kulfiApp.state.user) {
+                        window.kulfiApp.state.user.avatar = btn.dataset.avatarFile;
+                      }
+                    };
+</script>
+                </div>
+
+                <div class="hero-clean-divider"></div>
+
+                <label class="hero-clean-field-label" for="hero-host-name-input">Your name</label>
+                <input type="text" id="hero-host-name-input" class="hero-clean-input" value="" placeholder="e.g. Anushka">
+
+                <label class="hero-clean-field-label" for="hero-stage-select">Relationship status</label>
+                <select id="hero-stage-select" class="hero-clean-input hero-clean-select">
+                  <option value="In a relationship" selected>In a relationship</option>
+                  <option value="Dating Exclusively">Dating Exclusively</option>
+                  <option value="Engaged">Engaged</option>
+                  <option value="Married">Married</option>
+                  <option value="Long Distance">Long Distance</option>
+                  <option value="Just Talking">Just Talking</option>
+                  <option value="In Love / Soulmates">In Love / Soulmates</option>
+                </select>
+
+                <label class="hero-clean-field-label" for="hero-partner-name-input">Your partner's name</label>
+                <input type="text" id="hero-partner-name-input" class="hero-clean-input" value="" placeholder="e.g. Ashutosh" style="margin-bottom: 8px;">
+                <p class="hero-clean-field-hint">They can choose their own avatar when they join.</p>
+
+                <button class="hero-clean-submit-btn" id="btn-hero-create-room">
+                  Create space and get invite link
+                </button>
+                <p class="hero-clean-step-footer">Step 1 of 2 · You can update your profile later.</p>
+              </div>
+
+              <div id="hero-pane-join" role="tabpanel" aria-labelledby="tab-hero-join" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+                  <svg class="kulfi-icon kulfi-icon-lg icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                  <div>
+                    <h2 class="hero-pane-title" style="font-size: 18px; font-weight: 700; color: #fff; margin: 0;">Join by Your Soulmate's Invite Link</h2>
+                    <p class="small text-muted" style="margin: 2px 0 0;">Enter your soulmate's invite link or invite token.</p>
+                  </div>
+                </div>
+
+                <label class="small text-muted" for="hero-join-token-input" style="display: block; margin-bottom: 6px;">Soulmate's Invite Link or Token:</label>
+                <input type="text" id="hero-join-token-input" class="chat-input mb-3" placeholder="Paste link (e.g. /?invite=...) or invite token..." style="width: 100%; font-size: 14px; padding: 12px 14px;">
+
+                <label class="small text-muted" for="hero-join-name-input" style="display: block; margin-bottom: 6px;">Your Display Name:</label>
+                <input type="text" id="hero-join-name-input" class="chat-input mb-4" placeholder="Enter your name (e.g. Anushka, Ashutosh, Kiara)..." style="width: 100%; font-size: 14px; padding: 12px 14px;">
+
+                <button class="btn btn-primary" id="btn-hero-join-submit" style="width: 100%; padding: 14px; font-size: 15px; font-weight: 700;">
+                  Verify &amp; Enter Couple Space <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z M3 21l3-6 3 3-6 3zm15-18l-1.5 3 3 1.5-1.5-4.5z"/></svg>
+                </button>
+              </div>
+
+            </div>
+
+            <div id="hero-share-invite-card" class="compare-box hero-form-card" style="display: none;">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                <svg class="kulfi-icon kulfi-icon-lg icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <div>
+                  <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin: 0;">Step 2: Send Link to <span id="hero-share-partner-name" style="color: var(--accent-warm);">Your Better Half</span></h3>
+                  <p class="small text-muted" style="margin: 2px 0 0;">Your 2-person space is ready for you and <strong id="hero-share-partner-sub" style="color: var(--accent-peach);">your better half</strong>.</p>
+                </div>
+              </div>
+
+              <div class="alert-box mb-3" style="background: rgba(244, 63, 94, 0.12); border-left: 3px solid var(--accent-warm); padding: 12px 14px; border-radius: 10px;">
+                <p style="font-size: 12px; color: var(--accent-peach); margin: 0; line-height: 1.5;">
+                  <strong><svg class="kulfi-icon icon-warning" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg> Maximum 2 People Allowed:</strong> Once your partner claims this link, it locks automatically. Any 3rd party will be rejected immediately.
+                </p>
+              </div>
+
+              <label class="small text-muted" style="display: block; margin-bottom: 6px;">Shareable Invitation Link:</label>
+              <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+                <input type="text" id="hero-share-link-input" class="chat-input" readonly style="font-size: 12px; flex: 1; padding: 10px 12px; background: rgba(0,0,0,0.35); border-radius: 10px;">
+                <button class="btn btn-primary btn-sm" id="btn-hero-copy-share-link" style="padding: 0 16px;">Copy <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></button>
+              </div>
+
+              <div style="background: rgba(0,0,0,0.3); border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 16px;" class="hero-radar-pulse">
+                <div style="display: inline-block; animation: spin 2.5s linear infinite;"><svg class="kulfi-icon kulfi-icon-lg icon-radar" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98.97 4.29L1 21l4.79-1.94C7.05 19.66 8.48 20 10 20v-2c-1.28 0-2.47-.32-3.52-.88l-2.43.99.99-2.43C4.48 14.63 4 13.37 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8c0 1.37-.48 2.63-1.04 3.68l.99 2.43-2.43-.99C16.47 17.68 15.28 18 14 18v2c1.52 0 2.95-.34 4.21-.94L23 21l-1.97-4.71C21.64 14.98 22 13.54 22 12c0-5.52-4.48-10-10-10zm0 5c-2.76 0-5 2.24-5 5 0 .97.28 1.87.76 2.64L7 17l2.36-.76c.77.48 1.67.76 2.64.76 2.76 0 5-2.24 5-5s-2.24-5-5-5zm0 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z"/></svg></div>
+                <p style="font-size: 14px; color: #fff; font-weight: 700; margin: 6px 0 2px;">Waiting for partner to claim link...</p>
+                <p class="small text-muted" style="margin: 0; font-size: 12px;">Send this link to <strong id="hero-share-partner-sub2">your better half</strong> to connect!</p>
+              </div>
+
+              <button class="btn btn-outline btn-large" id="btn-hero-explore-games" style="width: 100%; font-size: 14px; padding: 12px;">
+                Enter Dashboard &amp; Browse Games <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              </button>
+            </div>
+
+            <div id="hero-guest-claim-card" class="compare-box hero-form-card" style="display: none; text-align: center;">
+
+              <div id="hero-guest-checking">
+                <div style="display: inline-block; margin-bottom: 10px; animation: spin 1.5s linear infinite;"><svg class="kulfi-icon kulfi-icon-xl" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.69 2 6 4.69 6 8v6h12V8c0-3.31-2.69-6-6-6zm0 2c2.21 0 4 1.79 4 4v4H8V8c0-2.21 1.79-4 4-4zm-1 12v6h2v-6h-2z"/></svg></div>
+                <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin: 0 0 4px;">Verifying Invitation...</h3>
+                <p class="small text-muted">Checking room vacancy and link authenticity</p>
+              </div>
+
+              <div id="hero-guest-valid" style="display: none; text-align: left;">
+
+                <div class="hero-invite-sender-card" id="hero-invite-sender-box">
+                  <img src="./avatar/Cheerful%20Felt%20Girl%20Waving%20Badge.png" id="hero-invite-sender-img" class="hero-invite-sender-avatar" alt="Sender Avatar">
+                  <div class="hero-invite-sender-info">
+                    <h4><strong id="hero-invite-hostname" style="color: var(--accent-warm);">Your Partner</strong> invited you!</h4>
+                    <p id="hero-invite-greeting">You're invited to their private couple space on Rasmalai.</p>
+                  </div>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 16px;">
+                  <span class="badge round-badge" style="background: rgba(0, 185, 126, 0.15); color: var(--accent-green); font-size: 11px;">
+                    <svg class="kulfi-icon icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg> Slot 2 of 2 Available
+                  </span>
+                </div>
+
+                <div id="hero-guest-avatar-picker-slot"></div>
+
+                <label class="small text-muted" style="display: block; margin-bottom: 6px;">Your Name:</label>
+                <input type="text" id="hero-guest-name-input" class="chat-input mb-1" value="" placeholder="Enter your name (e.g. Anushka, Ashutosh, Kiara)..." style="width: 100%; font-size: 14.5px; padding: 12px 14px;">
+                <p class="small text-muted mb-3" style="font-size: 11.5px; opacity: 0.85; margin-top: 4px;">Pre-filled from your invitation. Feel free to edit or customize your name.</p>
+
+                <button class="btn btn-primary btn-large" id="btn-hero-confirm-guest-claim" style="width: 100%; font-size: 15px; font-weight: 700; padding: 14px;">
+                  Accept Invitation &amp; Enter Space <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z M3 21l3-6 3 3-6 3zm15-18l-1.5 3 3 1.5-1.5-4.5z"/></svg>
+                </button>
+              </div>
+
+              <div id="hero-guest-invalid" style="display: none; text-align: center;">
+                <div style="margin-bottom: 12px;" id="hero-guest-error-icon"><svg class="kulfi-icon kulfi-icon-xl icon-warning" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></div>
+                <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 8px;" id="hero-guest-error-title">Room Unavailable</h3>
+                <p class="small text-muted mb-4" id="hero-guest-error-desc" style="line-height: 1.5;">
+                  This room is already full (maximum 2 participants reached) or the link has expired.
+                </p>
+                <button class="btn btn-primary btn-large" id="btn-hero-guest-create-fresh" style="width: 100%;">
+                  Create Your Own Space Instead <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="hero-right-col">
+            <div class="hero-card hero-showcase-card">
+              <div style="position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,143,31,0.25), transparent 70%); border-radius: 50%;"></div>
+
+              <div id="hero-showcase-avatar-pair" style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 12px; cursor: pointer;" title="Celebrating all love stories - Tap to change combination">
+                <img id="hero-showcase-user-avatar" src="./assets/characters/pairing_user_avatar.png" style="width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--accent-warm); box-shadow: 0 0 20px rgba(255,143,31,0.4); object-fit: cover; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease;" alt="Avatar Left">
+                <span id="hero-showcase-heart" style="display: inline-flex; animation: pulse 1.5s ease-in-out infinite; transition: transform 0.3s ease;"><svg class="kulfi-icon kulfi-icon-xl icon-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                <img id="hero-showcase-partner-avatar" src="./assets/characters/pairing_partner_avatar.png" style="width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--accent-coral); box-shadow: 0 0 20px rgba(255,88,88,0.4); object-fit: cover; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease;" alt="Avatar Right">
+              </div>
+              <div style="display: flex; justify-content: center; margin-bottom: 18px;">
+                <span class="badge" id="hero-couple-pair-label" style="background: rgba(255, 255, 255, 0.08); color: #cbd5e1; font-size: 11px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); display: inline-flex; align-items: center; gap: 6px; font-weight: 500; letter-spacing: 0.3px; transition: all 0.3s ease;">
+                  <svg viewBox="0 0 22 14" fill="none" style="width: 15px; height: 11px; display: inline-block; vertical-align: middle;"><path d="M2 12C2 6.5 6.5 2 12 2C17.5 2 22 6.5 22 12" stroke="#ff5c8a" stroke-width="1.8" stroke-linecap="round"/><path d="M5 12C5 8.1 8.1 5 12 5C15.9 5 19 8.1 19 12" stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"/><path d="M8 12C8 9.8 9.8 8 12 8C14.2 8 16 9.8 16 12" stroke="#06d6a0" stroke-width="1.8" stroke-linecap="round"/></svg> <span>For Every Love Story</span>
+                </span>
+              </div>
+
+              <div class="text-center mb-4">
+                <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 6px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                  <span>Your Love Story, Your Little World</span>
+                  <svg viewBox="0 0 28 28" fill="none" style="width: 24px; height: 24px; display: inline-block; vertical-align: -2px; filter: drop-shadow(0 2px 8px rgba(255, 107, 139, 0.5));" aria-label="Love heart">
+                    <defs>
+                      <linearGradient id="cuteHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff758f"/>
+                        <stop offset="50%" stop-color="#ff4d6d"/>
+                        <stop offset="100%" stop-color="#c9184a"/>
+                      </linearGradient>
+                      <linearGradient id="cuteHeartHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                      </linearGradient>
+                      <linearGradient id="sparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffe66d"/>
+                        <stop offset="100%" stop-color="#ffb703"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M13.5 24.2C13.1 24.2 12.8 24.0 12.5 23.8C8.2 20.2 4.2 16.6 2.6 13.5C1.0 10.4 1.2 7.1 3.1 4.7C5.2 2.1 8.8 1.8 11.7 3.9L13.5 5.2L15.3 3.9C18.2 1.8 21.8 2.1 23.9 4.7C25.8 7.1 26.0 10.4 24.4 13.5C22.8 16.6 18.8 20.2 14.5 23.8C14.2 24.0 13.9 24.2 13.5 24.2Z" fill="url(#cuteHeartGrad)"/>
+                    <path d="M6 6.5C7.5 4.8 10 4.6 12 6C10 5.5 7.5 6 6 8.5C5 10.2 5 12 5.5 13.5C4.5 11 4.8 8.2 6 6.5Z" fill="url(#cuteHeartHighlight)"/>
+                    <path d="M23 2C23 3.5 24.5 4 25.5 4C24.5 4 23 4.5 23 6C23 4.5 21.5 4 20.5 4C21.5 4 23 3.5 23 2Z" fill="url(#sparkleGrad)"/>
+                    <path d="M26 8C26 8.8 26.8 9.2 27.5 9.2C26.8 9.2 26 9.6 26 10.5C26 9.6 25.2 9.2 24.5 9.2C25.2 9.2 26 8.8 26 8Z" fill="url(#sparkleGrad)"/>
+                  </svg>
+                </h3>
+                <p class="small text-muted" style="margin: 0; font-size: 13px; line-height: 1.45; color: #94a3b8;">Everything you do here is a little moment to share, wherever you both are.</p>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+
+                <div class="hero-feature-pill">
+                  <div style="width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 183, 3, 0.12); border: 1px solid rgba(255, 183, 3, 0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(255, 183, 3, 0.15);">
+                    <svg viewBox="0 0 36 36" fill="none" style="width: 28px; height: 28px; filter: drop-shadow(0 2px 6px rgba(255, 183, 3, 0.45));" aria-label="Cute Star">
+                      <defs>
+                        <linearGradient id="cuteStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#ffe478"/>
+                          <stop offset="45%" stop-color="#ffb703"/>
+                          <stop offset="100%" stop-color="#fb8500"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M18 2.5C18.6 2.5 19.2 2.9 19.5 3.5L22.9 10.4C23.2 11.0 23.8 11.4 24.5 11.5L32.1 12.6C33.4 12.8 33.9 14.4 33.0 15.3L27.5 20.6C27.0 21.1 26.8 21.8 26.9 22.5L28.2 30.1C28.4 31.4 27.0 32.4 25.8 31.8L19.0 28.2C18.4 27.9 17.6 27.9 17.0 28.2L10.2 31.8C9.0 32.4 7.6 31.4 7.8 30.1L9.1 22.5C9.2 21.8 9.0 21.1 8.5 20.6L3.0 15.3C2.1 14.4 2.6 12.8 3.9 12.6L11.5 11.5C12.2 11.4 12.8 11.0 13.1 10.4L16.5 3.5C16.8 2.9 17.4 2.5 18 2.5Z" fill="url(#cuteStarGrad)"/>
+                      <path d="M18 5L19.8 10C20.2 11 21 11.5 22 11.7L27 12.4C26 12 24.5 11 24 10L21 5.5C20 4 19 4 18 5Z" fill="#ffffff" fill-opacity="0.45"/>
+                      <path d="M13.5 17C13.5 17 14.5 15.5 15.5 17" stroke="#663300" stroke-width="1.6" stroke-linecap="round"/>
+                      <path d="M20.5 17C20.5 17 21.5 15.5 22.5 17" stroke="#663300" stroke-width="1.6" stroke-linecap="round"/>
+                      <circle cx="12.5" cy="19" r="1.6" fill="#ff4d6d" fill-opacity="0.75"/>
+                      <circle cx="23.5" cy="19" r="1.6" fill="#ff4d6d" fill-opacity="0.75"/>
+                      <path d="M16.5 19.5C17.2 20.6 18.8 20.6 19.5 19.5" stroke="#663300" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M29 5C29 6 30 6.5 30.5 6.5C30 6.5 29 7 29 8C29 7 28 6.5 27.5 6.5C28 6.5 29 6 29 5Z" fill="#fff"/>
+                    </svg>
+                  </div>
+                  <div style="flex: 1; min-width: 0;">
+                    <div style="font-size: 14.5px; font-weight: 700; color: #ffffff; margin-bottom: 3px;">Cute Couple Games</div>
+                    <div style="font-size: 12px; color: #94a3b8; line-height: 1.45;">Guess each other's answers, make silly bets, and see who knows whom best.</div>
+                  </div>
+                </div>
+
+                <div class="hero-feature-pill">
+                  <div style="width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 71, 126, 0.12); border: 1px solid rgba(255, 71, 126, 0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(255, 71, 126, 0.15);">
+                    <svg viewBox="0 0 36 36" fill="none" style="width: 28px; height: 28px; filter: drop-shadow(0 2px 6px rgba(255, 71, 126, 0.45));" aria-label="Cute Tulip">
+                      <defs>
+                        <linearGradient id="tulipPetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#ff8fab"/>
+                          <stop offset="50%" stop-color="#ff477e"/>
+                          <stop offset="100%" stop-color="#d90429"/>
+                        </linearGradient>
+                        <linearGradient id="tulipPetalCenter" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#ffb3c1"/>
+                          <stop offset="100%" stop-color="#ff5d8f"/>
+                        </linearGradient>
+                        <linearGradient id="tulipStemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#70e000"/>
+                          <stop offset="100%" stop-color="#38b000"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M18 19V32" stroke="url(#tulipStemGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M18 27C14 26.5 10 23 9 19C12 20 16 23.5 18 27Z" fill="url(#tulipStemGrad)"/>
+                      <path d="M18 24C21.5 23.5 25.5 20.5 26.5 16.5C24 17.5 20 20.5 18 24Z" fill="url(#tulipStemGrad)"/>
+                      <path d="M18 4C15.8 4 14 7.2 14 11.2C14 16 18 19.5 18 19.5C18 19.5 22 16 22 11.2C22 7.2 20.2 4 18 4Z" fill="url(#tulipPetalCenter)"/>
+                      <path d="M14 6C11.5 7.8 10 11 10 14.5C10 18.5 13.5 20.5 18 20.5C15 18.5 13.5 15.5 14 11.5C14.2 9.5 14.8 7.5 14 6Z" fill="url(#tulipPetalGrad)"/>
+                      <path d="M22 6C24.5 7.8 26 11 26 14.5C26 18.5 22.5 20.5 18 20.5C21 18.5 22.5 15.5 22 11.5C21.8 9.5 21.2 7.5 22 6Z" fill="url(#tulipPetalGrad)"/>
+                      <path d="M16 7C17 6 18.5 6 19.5 7C18.5 7.8 17 7.8 16 7Z" fill="#ffffff" fill-opacity="0.6"/>
+                      <circle cx="25" cy="5" r="1.2" fill="#ffe66d"/>
+                    </svg>
+                  </div>
+                  <div style="flex: 1; min-width: 0;">
+                    <div style="font-size: 14.5px; font-weight: 700; color: #ffffff; margin-bottom: 3px;">Little Moments Together</div>
+                    <div style="font-size: 12px; color: #94a3b8; line-height: 1.45;">Create sweet daily rituals, share surprises, and make ordinary days feel special.</div>
+                  </div>
+                </div>
+
+                <div class="hero-feature-pill">
+                  <div style="width: 44px; height: 44px; border-radius: 14px; background: rgba(246, 135, 179, 0.12); border: 1px solid rgba(246, 135, 179, 0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(246, 135, 179, 0.15);">
+                    <svg viewBox="0 0 36 36" fill="none" style="width: 28px; height: 28px; filter: drop-shadow(0 2px 6px rgba(246, 135, 179, 0.45));" aria-label="Cute Love Letter">
+                      <defs>
+                        <linearGradient id="envelopeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#fff5f5"/>
+                          <stop offset="100%" stop-color="#fed7d7"/>
+                        </linearGradient>
+                        <linearGradient id="envHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#ff758f"/>
+                          <stop offset="50%" stop-color="#ff4d6d"/>
+                          <stop offset="100%" stop-color="#c9184a"/>
+                        </linearGradient>
+                      </defs>
+                      <rect x="4" y="9" width="28" height="20" rx="4" fill="url(#envelopeBg)" stroke="#f687b3" stroke-width="1.4"/>
+                      <path d="M4 11L16.2 20.2C17.3 21 18.7 21 19.8 20.2L32 11" stroke="#f687b3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M4 27L12.5 19.5" stroke="#fbb6ce" stroke-width="1.4" stroke-linecap="round"/>
+                      <path d="M32 27L23.5 19.5" stroke="#fbb6ce" stroke-width="1.4" stroke-linecap="round"/>
+                      <path d="M18 21.8C17.7 21.8 17.5 21.6 17.3 21.4C14.5 18.8 12 16.3 12 14.2C12 12.4 13.4 11 15.2 11C16.3 11 17.3 11.6 18 12.5C18.7 11.6 19.7 11 20.8 11C22.6 11 24 12.4 24 14.2C24 16.3 21.5 18.8 18.7 21.4C18.5 21.6 18.3 21.8 18 21.8Z" fill="url(#envHeartGrad)"/>
+                      <circle cx="15.2" cy="13.2" r="0.9" fill="#ffffff" fill-opacity="0.8"/>
+                      <path d="M28 5C28 6 29 6.5 29.5 6.5C29 6.5 28 7 28 8C28 7 27 6.5 26.5 6.5C27 6.5 28 6 28 5Z" fill="#ff758f"/>
+                    </svg>
+                  </div>
+                  <div style="flex: 1; min-width: 0;">
+                    <div style="font-size: 14.5px; font-weight: 700; color: #ffffff; margin-bottom: 3px;">Chats, Calls &amp; Sweet Whispers</div>
+                    <div style="font-size: 12px; color: #94a3b8; line-height: 1.45;">Send loving messages, have a little call, and enjoy your own corner together.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <main class="content-scroll view-tab" id="view-home" style="display: none;">
+        <div class="site-container">
+
+        <h1 class="sr-only">Rasmalai — Real-Time Games &amp; Connection for Couples</h1>
+
+        <a href="./daily-game-coming-soon.html" class="daily-game-teaser" id="daily-game-teaser" aria-label="Explore upcoming personalized daily game">
+          <div class="daily-game-teaser-main">
+            <div class="teaser-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </div>
+            <div class="teaser-text-wrap">
+              <span class="coming-soon-label">COMING SOON</span>
+              <h3 class="teaser-title">Your own little game, every day</h3>
+              <p class="teaser-desc">Made around your interests, your moods, and your story.</p>
+            </div>
+          </div>
+          <div class="teaser-footer">
+            <span>Discover the idea</span>
+            <span class="teaser-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <section class="spotlight-card" id="spotlight-card" data-game="how_well_know_me" style="cursor: pointer;">
+          <div class="spotlight-info">
+            <span class="spotlight-badge"><svg class="kulfi-icon icon-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 23c-4.97 0-9-3.58-9-8 0-3.62 2.65-6.84 4.5-9.5.37-.53 1.12-.66 1.63-.27.2.15.33.37.37.62.36 2.38 1.83 4.15 3.5 4.15 1.5 0 2.5-1.5 2-3.5-.18-.73.4-1.5 1.17-1.5.35 0 .69.15.93.4 2.45 2.56 3.9 6.07 3.9 9.6 0 4.42-4.03 8-9 8z"/></svg> Prediction Game</span>
+            <h2 class="spotlight-title">How Well Do You Know Me?</h2>
+            <p class="spotlight-desc">Predict what recharges and delights your partner secretly!</p>
+            <div class="spotlight-cta">
+              <span>Play Prediction Round</span>
+              <span>→</span>
+            </div>
+          </div>
+          <img src="./assets/games/how_well_know_me.png?v=8.0" class="spotlight-art" alt="How Well Do You Know Me?">
+        </section>
+
+        <section class="daily-prompt-card" id="daily-prompt-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <span class="spotlight-badge" style="background: rgba(129, 140, 248, 0.2); color: #818cf8;"><svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg> Today's Connection</span>
+              <span class="badge" id="daily-grace-pill" style="font-size: var(--text-xs); background: rgba(0, 185, 126, 0.15); color: var(--accent-green); display: inline-flex; align-items: center; gap: 3px;"><svg class="kulfi-icon icon-shield" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> Grace Shield</span>
+            </div>
+            <span style="font-size: var(--text-xs); color: var(--text-muted);" id="daily-prompt-tag">Romantic <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg></span>
+          </div>
+
+          <h3 id="daily-prompt-question" style="font-size: var(--text-md); font-weight: 600; color: #fff; margin: 8px 0 16px; line-height: 1.5;">
+            What is one tiny habit of mine that never fails to make your heart skip a beat?
+          </h3>
+
+          <div id="daily-prompt-actions" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px;">
+            <button class="btn btn-primary btn-sm" id="btn-answer-daily">
+              Answer Privately <svg class="kulfi-icon icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </button>
+            <button class="btn btn-outline btn-sm" id="btn-remind-daily">
+              Remind Later <svg class="kulfi-icon icon-clock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </button>
+            <button class="btn btn-ghost btn-sm" id="btn-skip-daily" title="No streak broken!">
+              Skip Today <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg>
+            </button>
+          </div>
+
+          <div id="daily-prompt-answered-state" style="display: none; font-size: var(--text-sm); color: var(--accent-green); margin-top: 8px; align-items: center; gap: 6px;">
+            <span><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Locked in! Reveal unlocks when partner answers <svg class="kulfi-icon icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
+          </div>
+        </section>
+
+        <section class="quick-play-section" aria-label="Quick Play Games">
+          <div class="quick-play-header">
+            <div class="quick-play-title-wrap">
+              <span class="quick-play-badge-icon">
+                <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9l9 13 9-13-9-7zm0 3.2L17.5 9H6.5L12 5.2zM5.3 10.5h4.9L12 18.2 5.3 10.5zm6.7 7.7V10.5h6.7L12 18.2z"/></svg>
+              </span>
+              <span class="quick-play-title-text">Quick Play (1–3 Min)</span>
+            </div>
+            <span class="quick-play-subtext">Instant Bite-Sized Games</span>
+          </div>
+
+          <div class="quick-play-menu-bar" id="quick-play-menu-bar" role="toolbar" aria-label="Quick Play Features">
+            <button type="button" class="quick-menu-card" onclick="window.kulfiApp.gameManager.start('same_page')" title="Play Same Page (1-Min)">
+              <div class="quick-menu-icon-wrap icon-blue">
+                <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+              </div>
+              <div class="quick-menu-meta">
+                <span class="quick-menu-title">Same Page</span>
+                <span class="quick-menu-tag">1-Min</span>
+              </div>
+            </button>
+
+            <button type="button" class="quick-menu-card" onclick="window.kulfiApp.gameManager.start('date_night_roulette')" title="Spin Date Roulette">
+              <div class="quick-menu-icon-wrap icon-gold">
+                <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              </div>
+              <div class="quick-menu-meta">
+                <span class="quick-menu-title">Roulette</span>
+                <span class="quick-menu-tag">Spin Date</span>
+              </div>
+            </button>
+
+            <button type="button" class="quick-menu-card" onclick="window.kulfiApp.gameManager.start('decode_my_mood')" title="Energy Check-in">
+              <div class="quick-menu-icon-wrap icon-coral">
+                <svg class="kulfi-icon icon-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+              <div class="quick-menu-meta">
+                <span class="quick-menu-title">Energy</span>
+                <span class="quick-menu-tag">Check-in</span>
+              </div>
+            </button>
+
+            <button type="button" class="quick-menu-card" onclick="window.kulfiApp.gameManager.start('secret_side_quests')" title="Secret Side Quests">
+              <div class="quick-menu-icon-wrap icon-purple">
+                <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+              </div>
+              <div class="quick-menu-meta">
+                <span class="quick-menu-title">Side Quest</span>
+                <span class="quick-menu-tag">Mission</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <nav class="categories-slider" id="category-filter-bar">
+          <button class="category-chip active" data-category="all">
+            <span><svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg> All Games</span>
+          </button>
+          <button class="category-chip" data-category="conversational">
+            <img src="./assets/categories/conversational.png" class="cat-icon-img" alt="">
+            <span>Conversational</span>
+          </button>
+          <button class="category-chip" data-category="quick_play">
+            <img src="./assets/categories/quick_play.png" class="cat-icon-img" alt="">
+            <span>Quick Play</span>
+          </button>
+          <button class="category-chip" data-category="strategy">
+            <img src="./assets/categories/strategy.png" class="cat-icon-img" alt="">
+            <span>Strategy</span>
+          </button>
+          <button class="category-chip" data-category="insta_viral">
+            <img src="./assets/categories/co_op.png" class="cat-icon-img" alt="">
+            <span>Insta Viral Couple Games</span>
+          </button>
+          <button class="category-chip" data-category="puzzles">
+            <img src="./assets/categories/puzzles.png" class="cat-icon-img" alt="">
+            <span>Puzzles</span>
+          </button>
+          <button class="category-chip" data-category="creative">
+            <img src="./assets/categories/creative.png" class="cat-icon-img" alt="">
+            <span>Creative</span>
+          </button>
+          <button class="category-chip" data-category="sports">
+            <img src="./assets/categories/sports.png" class="cat-icon-img" alt="">
+            <span>Sports</span>
+          </button>
+        </nav>
+
+        <div class="section-header">
+          <h2 class="section-title">
+            Couples Mini-Games
+            <span class="section-count" id="games-count">22 Games</span>
+          </h2>
+        </div>
+
+        <div class="games-grid" id="games-grid-container">
+
+        </div>
+        </div>
+      </main>
+
+      <section class="view-tab" id="view-chat" style="display: none;">
+        <div class="chat-room-bar" id="chat-room-bar">
+          <div class="chat-room-info">
+            <button type="button" class="btn-chat-back-home" id="btn-chat-back-home" title="Back to Home" aria-label="Back to Home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; display: block;">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <div class="connection-status-dot disconnected" id="chat-connection-dot"></div>
+            <div>
+              <div class="chat-room-partner-name" id="chat-partner-header-name">Waiting for Partner...</div>
+              <div class="chat-room-status-text" id="chat-connection-status-text">Connecting...</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button type="button" class="btn btn-outline btn-xs" id="btn-chat-voice-call" title="Voice Call" style="padding: 5px 10px; border-radius: 12px; color: #6ee7b7; border-color: rgba(110,231,183,0.35); display: inline-flex; align-items: center; gap: 5px;">
+              <svg class="kulfi-icon icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Voice
+            </button>
+            <button type="button" class="btn btn-primary btn-xs" id="btn-chat-video-call" title="FaceTime Video Call" style="padding: 5px 12px; border-radius: 12px; font-weight: 700; background: linear-gradient(135deg, #ff8f1f, #ff5858); display: inline-flex; align-items: center; gap: 5px;">
+              <svg class="kulfi-icon icon-video" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg> FaceTime
+            </button>
+            <button type="button" class="btn btn-outline btn-xs" id="btn-open-room-modal" style="font-size: 11px; padding: 4px 10px; border-radius: 12px; border-color: rgba(255,255,255,0.2); color: #fff;">
+              Room <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="chat-typing-indicator" id="chat-typing-indicator" style="display: none;">
+          <span class="typing-dots"><span>•</span><span>•</span><span>•</span></span>
+          <span id="chat-typing-name">Partner</span> is typing...
+        </div>
+
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages-list">
+
+          </div>
+
+          <div class="chat-composer" id="chat-composer">
+
+            <div class="chat-composer-inner" id="chat-composer-normal">
+              <input type="text" id="chat-input-text" class="chat-input" placeholder="Whisper something sweet..." autocomplete="off">
+              <button type="button" class="chat-mic-btn" id="btn-chat-mic" title="Record Voice Note" aria-label="Record Voice Note">
+                <svg class="kulfi-icon icon-mic" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+              </button>
+              <button type="button" class="chat-send-btn" id="btn-chat-send" title="Send Message" aria-label="Send Message">
+                <svg class="kulfi-icon icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </button>
+            </div>
+
+            <div class="chat-voice-recorder" id="chat-voice-recorder" style="display: none;">
+              <div class="voice-rec-left">
+                <span class="voice-rec-dot"></span>
+                <span class="voice-rec-timer" id="voice-rec-timer">0:00</span>
+              </div>
+              <div class="voice-rec-wave" id="voice-rec-wave">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="voice-rec-actions">
+                <button type="button" class="btn-voice-cancel" id="btn-voice-cancel" title="Cancel Recording" aria-label="Cancel Recording">
+                  <svg viewBox="0 0 24 24" fill="currentColor" style="width: 17px; height: 17px;"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                  <span>Cancel</span>
+                </button>
+                <button type="button" class="btn-voice-send" id="btn-voice-send" title="Send Voice Note" aria-label="Send Voice Note">
+                  <svg viewBox="0 0 24 24" fill="currentColor" style="width: 17px; height: 17px;"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-scroll view-tab" id="view-moments" style="display: none;">
+        <div style="padding: 20px 16px;">
+          <div class="spotlight-card text-center" style="flex-direction: column; text-align: center;">
+            <span class="spotlight-badge"><svg class="kulfi-icon icon-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Couple Highlights</span>
+            <h2 class="spotlight-title" style="margin-top: 8px;">Our Love Journal</h2>
+            <p class="spotlight-desc">Answers, memories, and milestones recorded together.</p>
+            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+              <div class="streak-pill">
+                <span><svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9l9 13 9-13-9-7zm0 3.2L17.5 9H6.5L12 5.2zM5.3 10.5h4.9L12 18.2 5.3 10.5zm6.7 7.7V10.5h6.7L12 18.2z"/></svg></span>
+                <span id="moments-gems-count">240</span>
+                <span>Couple Gems</span>
+              </div>
+              <button class="btn btn-outline btn-xs" id="btn-export-moments-journal" style="font-size: 11px; border-radius: 12px; color: #fff; border-color: rgba(255,255,255,0.25);">
+                Export Memories <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 8.36 4 5.33 6.59 4.65 10.04 2.34 11.36 1 13.91 1 17c0 3.87 3.13 7 7 7h12c3.31 0 6-2.69 6-6 0-3.5-2.61-6.39-6.04-6.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="margin: 16px 0 10px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;" id="moments-filter-bar">
+              <button class="pill-chip active" data-moment-tag="all">All Memories</button>
+              <button class="pill-chip" data-moment-tag="game_result"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg> Games</button>
+              <button class="pill-chip" data-moment-tag="date_plan"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M11 20h2v2h-2zm-6-2h14v-2H5zm14-8c0-3.07-1.63-5.64-4-6.94V3h-2v.06C10.63 3.36 9 5.93 9 9v1H5v2h4v3.17c-2.37.95-4 3.25-4 5.83h14c0-2.58-1.63-4.88-4-5.83V12h4v-2h-4V9c0-1.66 1.34-3 3-3s3 1.34 3 3v1h-2v2h2v-2z"/></svg> Date Plans</button>
+              <button class="pill-chip" data-moment-tag="story"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.2 0-2 .8-2 2v16c0 1.2.8 2 2 2h12c1.2 0 2-.8 2-2V4c0-1.2-.8-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg> Stories</button>
+              <button class="pill-chip" data-moment-tag="daily"><svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg> Daily Prompts</button>
+            </div>
+            <input type="text" id="moments-search-input" class="chat-input" placeholder="Search our memories..." style="font-size: 12px; padding: 7px 12px; border-radius: 10px; background: rgba(0,0,0,0.25);">
+          </div>
+
+          <div class="section-header mt-2">
+            <h3 class="section-title">Saved Memories</h3>
+          </div>
+          <div id="moments-journal-list" style="display: flex; flex-direction: column; gap: 12px;">
+
+          </div>
+        </div>
+      </section>
+
+      <section class="content-scroll view-tab" id="view-profile" style="display: none;">
+        <div style="padding: 24px 16px; text-align: center;">
+
+          <div style="display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 16px;">
+            <img src="./avatar/Cheerful%20Felt%20Girl%20Waving%20Badge.png" id="profile-user-avatar" style="width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--accent-warm); object-fit: cover;" alt="You">
+            <span style="display: inline-flex;"><svg class="kulfi-icon kulfi-icon-lg icon-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+            <img src="./avatar/Cute%20Plush%20Heart%20Gesture%20Avatar.png" id="profile-partner-avatar" style="width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--accent-coral); object-fit: cover;" alt="Partner">
+          </div>
+
+          <h2 id="profile-pair-names" style="font-size: 24px; font-weight: 700; margin-bottom: 4px;">Private Couple Space</h2>
+          <span class="badge category-badge" id="profile-relationship-stage" style="margin-bottom: 20px; display: none;">Couple Space</span>
+
+          <div class="comparison-cards" style="margin: 24px auto 16px auto; justify-content: center;">
+            <div class="compare-box">
+              <span class="avatar-label">Connection Streak</span>
+              <div class="choice-bubble" style="color: var(--accent-warm);" id="profile-streak-bubble"><span id="profile-streak-count">0</span> Days <svg class="kulfi-icon icon-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 23c-4.97 0-9-3.58-9-8 0-3.62 2.65-6.84 4.5-9.5.37-.53 1.12-.66 1.63-.27.2.15.33.37.37.62.36 2.38 1.83 4.15 3.5 4.15 1.5 0 2.5-1.5 2-3.5-.18-.73.4-1.5 1.17-1.5.35 0 .69.15.93.4 2.45 2.56 3.9 6.07 3.9 9.6 0 4.42-4.03 8-9 8z"/></svg></div>
+              <span style="font-size: 10px; color: var(--accent-green); margin-top: 4px; display: block;"><svg class="kulfi-icon icon-shield" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> Grace Shield Ready</span>
+            </div>
+            <div class="compare-box">
+              <span class="avatar-label">Games Played</span>
+              <div class="choice-bubble" style="color: var(--accent-green);" id="stats-games-count">0 Matches</div>
+              <span style="font-size: 10px; color: var(--text-muted); margin-top: 4px; display: block;">Simultaneous Co-op</span>
+            </div>
+          </div>
+
+          <div class="compare-box mt-3" style="text-align: left; padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <h4 style="font-size: 14px; color: #fff; margin: 0;">Gentle Rhythm &amp; Quiet Hours</h4>
+              <span class="badge" style="background: rgba(0,185,126,0.15); color: var(--accent-green); font-size: 11px;">Opt-in</span>
+            </div>
+            <p class="small text-muted mb-3">No streak anxiety. Streaks stay warm even if life gets busy.</p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-size: 13px; color: var(--text-secondary);">Quiet Hours (10 PM – 8 AM)</span>
+              <input type="checkbox" id="setting-quiet-hours" checked style="accent-color: var(--accent-warm); width: 18px; height: 18px; cursor: pointer;">
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 13px; color: var(--text-secondary);">Gentle Reminder Nudge</span>
+              <input type="checkbox" id="setting-gentle-reminders" checked style="accent-color: var(--accent-warm); width: 18px; height: 18px; cursor: pointer;">
+            </div>
+          </div>
+
+          <div class="compare-box mt-3" style="text-align: left; padding: 16px;" id="profile-room-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <h4 style="font-size: 14px; color: #fff; margin: 0;">Two-Person Private Room</h4>
+              <span class="badge" id="profile-room-status-badge" style="background: var(--accent-green); color: #fff; font-size: 11px;">Active</span>
+            </div>
+            <p class="small text-muted mb-2" id="profile-room-desc">Private encrypted-style space for exactly two people.</p>
+
+            <div id="profile-invite-link-wrap" style="margin-bottom: 12px;">
+              <label class="small text-muted" style="display: block; margin-bottom: 4px;">Shareable Invitation Link:</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="profile-invite-link-input" class="chat-input" readonly style="font-size: 11px; flex: 1; padding: 6px 8px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                <button class="btn btn-primary btn-sm" id="btn-copy-room-link">Copy <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-secondary btn-sm" id="btn-rotate-invite" style="font-size: 12px;">Rotate Link <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg></button>
+              <button class="btn btn-outline btn-sm" id="btn-revoke-invite" style="font-size: 12px; color: var(--accent-gold); border-color: rgba(248,189,0,0.3);">Revoke Link <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8 0-1.85.63-3.55 1.69-4.9L16.9 18.31C15.55 19.37 13.85 20 12 20zm6.31-3.1L7.1 5.69C8.45 4.63 10.15 4 12 4c4.42 0 8 3.58 8 8 0 1.85-.63 3.55-1.69 4.9z"/></svg></button>
+              <button class="btn btn-outline btn-sm" id="btn-close-room" style="font-size: 12px; color: var(--accent-coral); border-color: rgba(255,88,88,0.3);">Close Room <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 10h-2v-2h2v2z"/></svg></button>
+              <button class="btn btn-secondary btn-sm" id="btn-edit-profiles">Edit Name <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+            </div>
+          </div>
+
+          <div class="compare-box mt-3" style="text-align: left; padding: 16px;">
+            <h4 style="font-size: 14px; color: #fff; margin: 0 0 6px;">Memory Export &amp; Detachment</h4>
+            <p class="small text-muted mb-3">Download everything you two shared, or respectfully disconnect.</p>
+
+            <div style="display: flex; gap: 8px; flex-direction: column;">
+              <button class="btn btn-primary btn-sm" id="btn-export-all-data" style="width: 100%; font-size: 13px;">
+                Export Our Memories (JSON) <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 8.36 4 5.33 6.59 4.65 10.04 2.34 11.36 1 13.91 1 17c0 3.87 3.13 7 7 7h12c3.31 0 6-2.69 6-6 0-3.5-2.61-6.39-6.04-6.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+              </button>
+              <button class="btn btn-outline btn-sm" id="btn-open-detach-modal" style="width: 100%; font-size: 12px; color: var(--accent-coral); border-color: rgba(255,88,88,0.3);">
+                Detach &amp; Unpair <svg class="kulfi-icon icon-broken-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM11 5.08V11l2 2-2 3v3.27l1 .91 1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3c-1.74 0-3.41.81-4.5 2.09z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button class="btn btn-outline btn-sm" id="btn-reset-data" style="color: var(--accent-coral); border-color: rgba(255,88,88,0.3);">
+              Reset All Progress
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-scroll view-tab" id="view-notifications" style="display: none;">
+        <div class="site-container" style="max-width: 900px; margin: 0 auto; padding: 24px 20px 80px;">
+
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 style="font-size: 24px; font-weight: 800; color: #fff; margin: 0; display: flex; align-items: center; gap: 8px;">
+                <svg class="kulfi-icon icon-bell" viewBox="0 0 24 24" fill="var(--accent-warm)" style="width: 24px; height: 24px;"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                Notifications &amp; Activity
+              </h2>
+              <p class="small text-muted" style="margin: 4px 0 0;">Real-time alerts, whispers, and game invites from your partner</p>
+            </div>
+
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span id="notif-live-presence-indicator" class="presence-badge offline">
+                <span style="width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; display: inline-block;"></span>
+                <span id="notif-presence-text">Partner Offline</span>
+              </span>
+              <button class="btn btn-outline btn-sm" id="btn-clear-notifications" style="font-size: 11.5px; padding: 6px 12px; border-radius: 8px;">
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px;">
+            <button type="button" class="badge filter-chip active" data-filter="all" style="cursor: pointer; padding: 6px 14px; font-size: 12px; border-radius: 20px; border: 1px solid var(--accent-warm); background: var(--accent-warm); color: #070d17; font-weight: 700;">All Alerts</button>
+            <button type="button" class="badge filter-chip" data-filter="chat" style="cursor: pointer; padding: 6px 14px; font-size: 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 5px;"><svg class="kulfi-icon icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Whispers</button>
+            <button type="button" class="badge filter-chip" data-filter="game" style="cursor: pointer; padding: 6px 14px; font-size: 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 5px;"><svg class="kulfi-icon icon-gamepad" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg> Game Challenges</button>
+            <button type="button" class="badge filter-chip" data-filter="presence" style="cursor: pointer; padding: 6px 14px; font-size: 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px;"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #00b97e; box-shadow: 0 0 6px #00b97e;"></span> Online Status</button>
+          </div>
+
+          <div id="notifications-list" style="display: flex; flex-direction: column; gap: 10px;">
+
+            <div id="notifications-empty-state" class="compare-box text-center" style="padding: 40px 20px; border-radius: 16px;">
+              <div style="margin-bottom: 12px;"><svg class="kulfi-icon kulfi-icon-hero icon-bell" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg></div>
+              <h4 style="color: #fff; margin: 0 0 6px;">No Notifications Yet</h4>
+              <p class="small text-muted" style="max-width: 320px; margin: 0 auto 16px;">
+                When your partner whispers a message, joins a game, or comes online, you'll receive real-time alerts right here.
+              </p>
+              <button class="btn btn-primary btn-sm" id="btn-notif-send-whisper" style="display: inline-flex; align-items: center; gap: 6px;">
+                Send a Whisper to Partner <svg class="kulfi-icon icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <footer class="bottom-nav" id="mobile-bottom-nav" role="navigation" aria-label="Mobile Navigation Menu">
+        <button class="nav-item" data-tab="home" title="Games Hub" aria-label="Games Hub">
+          <div class="nav-icon-wrap">
+            <svg class="nav-icon-svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </div>
+          <span>Games</span>
+        </button>
+
+        <button class="nav-item" data-tab="chat" title="Couple Chat & Whispers" aria-label="Couple Chat & Whispers">
+          <div class="nav-icon-wrap">
+            <svg class="nav-icon-svg" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            <span class="nav-badge" id="bottom-chat-badge"></span>
+          </div>
+          <span>Chat</span>
+        </button>
+
+        <button class="nav-item" data-tab="notifications" title="Partner Alerts & Notifications" aria-label="Partner Alerts & Notifications">
+          <div class="nav-icon-wrap">
+            <svg class="nav-icon-svg" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+            <span class="nav-badge" id="bottom-notif-badge" style="display: none;"></span>
+          </div>
+          <span>Alerts</span>
+        </button>
+
+        <button class="nav-item" data-tab="moments" title="Shared Memories & Moments" aria-label="Shared Memories & Moments">
+          <div class="nav-icon-wrap">
+            <svg class="nav-icon-svg" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <span>Moments</span>
+        </button>
+
+        <button class="nav-item" data-tab="profile" title="Our Space & Intimacy Profile" aria-label="Our Space & Intimacy Profile">
+          <div class="nav-icon-wrap">
+            <svg class="nav-icon-svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <span>Us</span>
+        </button>
+      </footer>
+
+    </div>
+
+    <div class="game-modal" id="game-modal" role="dialog" aria-modal="true" aria-label="Game Play">
+      <div class="modal-header">
+        <div class="modal-header-left" style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="modal-back-btn" id="btn-back-game-modal" title="Back to Home" aria-label="Back to Home" onclick="window.rasmalaiGoHome ? window.rasmalaiGoHome() : (window.rasmalaiApp?.gameManager?.closeAndGoHome ? window.rasmalaiApp.gameManager.closeAndGoHome() : (window.rasmalaiApp?.gameManager?.close?.(), window.rasmalaiApp?.switchTab?.('home')))">
+            <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 15px; height: 15px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            <span>Home</span>
+          </button>
+          <span class="badge category-badge" id="modal-game-badge">Game</span>
+          <button type="button" class="btn btn-outline btn-xs" id="btn-game-floating-chat" title="Quick Whispers with Partner" style="padding: 4px 10px; border-radius: 12px; font-size: 11px; border-color: rgba(255,255,255,0.25); color: #fff; background: rgba(255,255,255,0.06); display: inline-flex; align-items: center; gap: 4px;">
+            <svg class="kulfi-icon icon-chat" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg> Whispers
+          </button>
+        </div>
+        <div class="modal-header-right" style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="modal-close-btn" id="btn-close-game-modal" title="Exit to Home" aria-label="Exit Game to Home" onclick="window.rasmalaiGoHome ? window.rasmalaiGoHome() : (window.rasmalaiApp?.gameManager?.closeAndGoHome ? window.rasmalaiApp.gameManager.closeAndGoHome() : (window.rasmalaiApp?.gameManager?.close?.(), window.rasmalaiApp?.switchTab?.('home')))">
+            <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="game-modal-body">
+
+      </div>
+    </div>
+
+    <div class="game-modal" id="onboarding-modal" role="dialog" aria-modal="true" aria-label="Welcome to Rasmalai">
+      <div class="modal-header">
+        <span class="badge category-badge">Welcome to Rasmalai</span>
+      </div>
+      <div class="modal-body text-center" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <img src="./assets/characters/kufu_nerd.webp" style="width: 110px; height: 110px; object-fit: contain; margin-bottom: 14px;" alt="Rasmalai">
+        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 6px;">Hi, I'm Rasu!</h2>
+        <p class="game-subtitle mb-2">Set up your profile to start your 2-person space on Rasmalai:</p>
+
+        <div style="width: 100%; max-width: 320px; text-align: left; margin-top: 14px;">
+
+          <div id="onboarding-avatar-picker-slot"></div>
+
+          <label class="small text-muted" for="setup-user-name">Your Display Name:</label>
+          <input type="text" id="setup-user-name" class="chat-input mt-2 mb-2" value="" placeholder="Enter your name (e.g. Anushka, Ashutosh, Kiara)..." style="width: 100%;">
+
+          <label class="small text-muted" for="setup-relationship-stage">Relationship Status:</label>
+          <select id="setup-relationship-stage" class="chat-input mt-2 mb-2" style="width: 100%;">
+            <option value="In a Relationship" selected>In a Relationship</option>
+            <option value="Dating Exclusively">Dating Exclusively</option>
+            <option value="Engaged">Engaged</option>
+            <option value="Married">Married</option>
+            <option value="Long Distance">Long Distance</option>
+            <option value="Just Talking">Just Talking</option>
+            <option value="In Love / Soulmates">In Love / Soulmates</option>
+          </select>
+
+          <label class="small text-muted" for="setup-partner-name">Your Better Half's Name:</label>
+          <input type="text" id="setup-partner-name" class="chat-input mt-2 mb-2" value="" placeholder="Enter your better half's name..." style="width: 100%;">
+
+          <button class="btn btn-primary btn-large mt-4" id="btn-finish-onboarding" style="width: 100%;">
+            Create Room &amp; Invite Partner <svg class="kulfi-icon icon-rocket" viewBox="0 0 24 24" fill="currentColor"><path d="M13.13 2.06c-.45-.48-1.21-.48-1.66 0C8.42 5.31 6.5 9.77 6.5 14c0 1.95.53 3.77 1.44 5.34l-2.88 2.88a1 1 0 0 0 1.41 1.41l2.88-2.88C10.9 21.66 12.63 22.14 14.5 22.14c4.23 0 8.69-1.92 11.94-4.97.48-.45.48-1.21 0-1.66-3.05-3.25-4.97-7.71-4.97-11.94 0-1.87-.48-3.6-1.39-5.15l-2.88 2.88a1 1 0 0 0 1.41 1.41l2.88-2.88c-1.57-.91-3.39-1.44-5.36-1.44-1.02 0-2.02.16-2.96.47zm.87 9.94a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="invite-claim-modal" role="dialog" aria-modal="true" aria-label="Rasmalai Invitation">
+      <div class="modal-header">
+        <span class="badge category-badge">Rasmalai Invitation</span>
+      </div>
+      <div class="modal-body text-center" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 16px;">
+        <div id="invite-state-checking">
+          <div style="display: inline-block; margin-bottom: 12px; animation: spin 1.5s linear infinite;"><svg class="kulfi-icon-xl" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.69 2 6 4.69 6 8v6h12V8c0-3.31-2.69-6-6-6zm0 2c2.21 0 4 1.79 4 4v4H8V8c0-2.21 1.79-4 4-4zm-1 12v6h2v-6h-2z"/></svg></div>
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">Checking Invitation...</h3>
+          <p class="small text-muted">Verifying link authenticity and room status</p>
+        </div>
+
+        <div id="invite-state-valid" style="display: none; width: 100%; max-width: 320px;">
+          <img src="./avatar/Cheerful%20Felt%20Girl%20Waving%20Badge.png" id="invite-host-avatar-img" style="width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--accent-warm); object-fit: cover; margin-bottom: 12px;" alt="Host">
+          <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 6px;">You're Invited! <svg class="kulfi-icon icon-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></h2>
+          <p class="game-subtitle mb-3"><strong id="invite-host-name">Your Partner</strong> has invited you to a private 2-person space on Rasmalai.</p>
+
+          <div style="text-align: left;">
+
+            <div id="claim-avatar-picker-slot" style="margin-bottom: 14px;"></div>
+
+            <label class="small text-muted" for="claim-guest-name">Your Display Name:</label>
+            <input type="text" id="claim-guest-name" class="chat-input mt-1 mb-1" value="" placeholder="Enter your name (e.g. Anushka, Ashutosh, Kiara)..." style="width: 100%;">
+            <p class="small text-muted mb-3" style="font-size: 11.5px; opacity: 0.85; margin-top: 4px;">Pre-filled from your invitation. Feel free to edit or customize your name.</p>
+            <button class="btn btn-primary btn-large" id="btn-confirm-claim" style="width: 100%;">
+              Join Room &amp; Start Chatting <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z M3 21l3-6 3 3-6 3zm15-18l-1.5 3 3 1.5-1.5-4.5z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="invite-state-invalid" style="display: none; width: 100%; max-width: 320px;">
+          <div style="margin-bottom: 12px;" id="invite-error-icon"><svg class="kulfi-icon-hero icon-warning" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></div>
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;" id="invite-error-title">Invitation Unavailable</h3>
+          <p class="game-subtitle mb-4 text-muted" id="invite-error-desc">This invitation link has expired, been revoked, or already claimed by another person.</p>
+          <button class="btn btn-primary btn-large" id="btn-create-fresh-room" style="width: 100%;">
+            Create Your Own Room Instead <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="room-details-modal" role="dialog" aria-modal="true" aria-label="Room Details">
+      <div class="modal-header">
+        <span class="badge category-badge">Room Details</span>
+        <button class="modal-close-btn" id="btn-close-room-details"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <div class="modal-body" style="padding: 20px; text-align: left;">
+        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Private 2-Person Chat Room</h3>
+        <p class="small text-muted mb-3" id="modal-room-id-label">Room ID: ...</p>
+
+        <div class="compare-box mb-3" style="padding: 12px;">
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Participants (Max 2):</div>
+          <div id="modal-participants-list" style="display: flex; flex-direction: column; gap: 8px;">
+
+          </div>
+        </div>
+
+        <div class="compare-box mb-3" style="padding: 12px;" id="modal-invite-box">
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Shareable Invitation Link:</div>
+          <input type="text" id="modal-invite-link-input" class="chat-input mb-2" readonly style="font-size: 11px; width: 100%; background: rgba(0,0,0,0.3); border-radius: 8px;">
+          <button class="btn btn-primary btn-sm" id="btn-modal-copy-link" style="width: 100%;">Copy Invite Link <svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></button>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 16px;">
+          <button class="btn btn-outline btn-sm" id="btn-modal-leave-room" style="flex: 1; color: var(--accent-coral); border-color: rgba(255,88,88,0.3);">Leave Room</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="daily-prompt-modal" role="dialog" aria-modal="true" aria-label="Daily Connection">
+      <div class="modal-header">
+        <span class="badge category-badge">Daily Connection</span>
+        <button class="modal-close-btn" id="btn-close-daily-modal"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <div class="modal-body text-center" style="padding: 24px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <div style="margin-bottom: 8px;"><svg class="kulfi-icon-xl icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <span class="badge category-badge" id="daily-modal-tag" style="margin-bottom: 8px;">Romantic <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg></span>
+        <h3 id="daily-modal-question" style="font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.4; max-width: 320px;">
+          Question text...
+        </h3>
+        <p class="small text-muted mb-3" style="max-width: 300px;">
+          <svg class="kulfi-icon icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg> <strong>Zero-knowledge privacy:</strong> Your answer stays hidden until your partner also submits theirs!
+        </p>
+
+        <div style="width: 100%; max-width: 340px; text-align: left;">
+          <textarea id="daily-modal-answer-input" class="chat-input" rows="3" aria-label="Your response" placeholder="Be open and sweet..." style="width: 100%; resize: none; margin-bottom: 12px; padding: 10px;"></textarea>
+          <button class="btn btn-primary btn-large" id="btn-submit-daily-modal" style="width: 100%;">
+            Lock In Answer <svg class="kulfi-icon icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="detach-confirm-modal" role="dialog" aria-modal="true" aria-label="Detach Connection">
+      <div class="modal-header">
+        <span class="badge category-badge" style="background: rgba(255,88,88,0.2); color: var(--accent-coral);">Detach Connection</span>
+        <button class="modal-close-btn" id="btn-close-detach-modal"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <div class="modal-body text-center" style="padding: 24px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <div style="margin-bottom: 10px;"><svg class="kulfi-icon-hero icon-broken-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM11 5.08V11l2 2-2 3v3.27l1 .91 1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3c-1.74 0-3.41.81-4.5 2.09z"/></svg></div>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px;">Disconnect Two-Person Space?</h3>
+        <p class="small text-muted mb-3" style="max-width: 320px; line-height: 1.4;">
+          This will revoke active invitations and close the private room. Neither person will be able to send new messages.
+        </p>
+
+        <div class="compare-box mb-3 text-left" style="width: 100%; max-width: 320px; padding: 12px; flex: 0 0 auto !important; height: auto !important; margin: 12px 0;">
+          <label style="display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: 12px; color: var(--text-secondary);">
+            <input type="checkbox" id="detach-wipe-checkbox" style="accent-color: var(--accent-coral); margin-top: 2px;">
+            <span>Also wipe all shared messages and moments from the server database (irreversible).</span>
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 10px; width: 100%; max-width: 320px; margin-top: 8px;">
+          <button class="btn btn-outline btn-large" id="btn-cancel-detach" style="flex: 1;">Cancel</button>
+          <button class="btn btn-primary btn-large" id="btn-confirm-detach" style="flex: 1; background: var(--accent-coral); border-color: var(--accent-coral);">
+            Disconnect <svg class="kulfi-icon icon-broken-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM11 5.08V11l2 2-2 3v3.27l1 .91 1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3c-1.74 0-3.41.81-4.5 2.09z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="auth-required-modal" role="dialog" aria-modal="true" aria-label="Authorization Required">
+      <div class="modal-header" style="max-width: 480px; border-bottom: none; padding-bottom: 0;">
+        <span class="badge" style="background: rgba(255,143,31,0.2); color: var(--accent-warm); font-size: 11px; display: inline-flex; align-items: center; gap: 6px;"><svg class="kulfi-icon icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg> Couple Space Required</span>
+        <button class="modal-close-btn" id="btn-close-auth-modal" title="Close"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <div class="modal-body text-center" style="max-width: 480px; padding: 18px 28px 30px; border-top: none;">
+        <div style="margin-bottom: 14px; display: inline-block;"><svg class="kulfi-icon kulfi-icon-hero icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+        <h2 style="font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px;">Private Access Only</h2>
+        <p class="small text-muted mb-4" id="auth-required-msg" style="line-height: 1.6; font-size: 14px;">
+          Rasmalai is an exclusive 2-person space. Please create your space or join with your partner's invite link to access games, whispers, and moments!
+        </p>
+
+        <div style="display: flex; gap: 12px; flex-direction: column;">
+          <button class="btn btn-primary btn-large" id="btn-auth-create-space" style="width: 100%; font-size: 14.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg> Create Couple Space
+          </button>
+          <button class="btn btn-outline btn-large" id="btn-auth-join-space" style="width: 100%; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg class="kulfi-icon icon-key" viewBox="0 0 24 24" fill="currentColor"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg> Join by Soulmate's Link / Code
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="modal-partner-offline" role="dialog" aria-modal="true" aria-label="Partner Offline">
+      <div class="modal-header" style="max-width: 460px; border-bottom: none; padding-bottom: 0;">
+        <span class="badge category-badge" style="background: rgba(148, 163, 184, 0.2); color: #94a3b8; display: inline-flex; align-items: center; gap: 6px;"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #94a3b8;"></span> Partner Not Online</span>
+        <button class="modal-close-btn" id="btn-close-offline-modal" title="Close"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <div class="modal-body text-center" style="max-width: 460px; padding: 20px 24px 28px; border-top: none;">
+        <div style="position: relative; width: 72px; height: 72px; margin: 0 auto 14px;">
+          <img src="./assets/characters/pairing_partner_avatar.png" style="width: 72px; height: 72px; border-radius: 50%; opacity: 0.75; border: 2px solid #64748b;" alt="Partner">
+          <span style="position: absolute; bottom: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #64748b; border: 2px solid #0c1625;"></span>
+        </div>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px;" id="offline-partner-title">Your Partner is Away</h3>
+        <p class="small text-muted mb-4" id="offline-partner-msg" style="line-height: 1.5; font-size: 13.5px;">
+          <strong id="offline-partner-name">Partner</strong> is not online right now. You can send an invitation whisper to notify them to join, or play in Solo Practice mode while waiting!
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn btn-primary btn-large" id="btn-offline-send-whisper" style="width: 100%; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            Send Game Invite Whisper in Chat <svg class="kulfi-icon icon-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </button>
+          <button class="btn btn-secondary btn-large" id="btn-offline-solo-practice" style="width: 100%; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            Play Solo Practice <svg class="kulfi-icon icon-target" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          </button>
+          <button class="btn btn-outline" id="btn-offline-dismiss" style="width: 100%; font-size: 13px; color: var(--text-muted); border-color: rgba(255,255,255,0.1);">
+            Wait for Later
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="modal-game-waiting" role="dialog" aria-modal="true" aria-label="Waiting for Partner">
+      <div class="modal-header" style="max-width: 440px; border-bottom: none; padding-bottom: 0;">
+        <span class="badge category-badge" style="background: rgba(255, 143, 31, 0.2); color: var(--accent-warm); display: inline-flex; align-items: center; gap: 6px;"><svg class="kulfi-icon icon-radar" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98.97 4.29L1 21l4.79-1.94C7.05 19.66 8.48 20 10 20v-2c-1.28 0-2.47-.32-3.52-.88l-2.43.99.99-2.43C4.48 14.63 4 13.37 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8c0 1.37-.48 2.63-1.04 3.68l.99 2.43-2.43-.99C16.47 17.68 15.28 18 14 18v2c1.52 0 2.95-.34 4.21-.94L23 21l-1.97-4.71C21.64 14.98 22 13.54 22 12c0-5.52-4.48-10-10-10zm0 5c-2.76 0-5 2.24-5 5 0 .97.28 1.87.76 2.64L7 17l2.36-.76c.77.48 1.67.76 2.64.76 2.76 0 5-2.24 5-5s-2.24-5-5-5zm0 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z"/></svg> Live Dual Radar</span>
+        <button class="modal-close-btn" id="btn-cancel-game-invite-x" title="Cancel Challenge"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <div class="modal-body text-center" style="max-width: 440px; padding: 24px 24px 30px; border-top: none;">
+
+        <div style="position: relative; width: 90px; height: 90px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center;">
+          <div class="radar-pulse"></div>
+          <img src="./assets/characters/pairing_partner_avatar.png" style="width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--accent-warm); position: relative; z-index: 2;" alt="Partner">
+          <span style="position: absolute; bottom: 6px; right: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-green); border: 2px solid #0c1625; z-index: 3;"></span>
+        </div>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px;">Waiting for Partner...</h3>
+        <p class="small text-muted mb-4" id="waiting-game-subtitle" style="line-height: 1.5; font-size: 13.5px;">
+          Sent live challenge for <strong id="waiting-game-title" style="color: var(--accent-warm);">Game</strong> to <strong id="waiting-partner-name">Partner</strong>.<br>Their device is chiming now!
+        </p>
+
+        <button class="btn btn-outline btn-large" id="btn-cancel-game-invite" style="width: 100%; font-size: 13.5px; color: var(--accent-coral); border-color: rgba(255,88,88,0.3);">
+          Cancel Challenge
+        </button>
+      </div>
+    </div>
+
+    <div class="game-modal" id="modal-game-incoming-challenge" role="dialog" aria-modal="true" aria-label="Game Challenge">
+      <div class="modal-header" style="max-width: 450px; border-bottom: none; padding-bottom: 0;">
+        <span class="badge category-badge" style="background: rgba(0, 185, 126, 0.2); color: var(--accent-green); display: inline-flex; align-items: center; gap: 6px;"><svg class="kulfi-icon icon-gamepad" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg> Game Challenge Received!</span>
+        <button class="modal-close-btn" id="btn-decline-game-challenge-x" title="Decline"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <div class="modal-body text-center" style="max-width: 450px; padding: 22px 24px 30px; border-top: none;">
+        <div style="margin-bottom: 12px; display: inline-block;"><svg class="kulfi-icon kulfi-icon-hero icon-gamepad" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></div>
+        <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px;" id="incoming-challenge-title">Ready to Play?</h2>
+        <p class="small text-muted mb-4" id="incoming-challenge-desc" style="line-height: 1.5; font-size: 14px;">
+          <strong id="incoming-challenge-inviter" style="color: var(--accent-warm);">Partner</strong> challenged you to a live 2-player match of <strong id="incoming-challenge-game">How Well Do You Know Me?</strong>!
+        </p>
+
+        <div style="display: flex; gap: 10px; width: 100%;">
+          <button class="btn btn-outline btn-large" id="btn-decline-game-challenge" style="flex: 1; font-size: 13.5px; color: var(--text-muted); border-color: rgba(255,255,255,0.15);">
+            Later
+          </button>
+          <button class="btn btn-primary btn-large" id="btn-accept-game-challenge" style="flex: 2; font-size: 14.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            Accept &amp; Play Now! <svg class="kulfi-icon icon-rocket" viewBox="0 0 24 24" fill="currentColor"><path d="M13.13 2.06c-.45-.48-1.21-.48-1.66 0C8.42 5.31 6.5 9.77 6.5 14c0 1.95.53 3.77 1.44 5.34l-2.88 2.88a1 1 0 0 0 1.41 1.41l2.88-2.88C10.9 21.66 12.63 22.14 14.5 22.14c4.23 0 8.69-1.92 11.94-4.97.48-.45.48-1.21 0-1.66-3.05-3.25-4.97-7.71-4.97-11.94 0-1.87-.48-3.6-1.39-5.15l-2.88 2.88a1 1 0 0 0 1.41 1.41l2.88-2.88c-1.57-.91-3.39-1.44-5.36-1.44-1.02 0-2.02.16-2.96.47zm.87 9.94a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="facetime-pip-container" class="facetime-pip" style="display: none;">
+      <div class="pip-header" id="pip-drag-handle">
+        <div class="pip-title-wrap">
+          <span class="pip-live-dot"></span>
+          <span id="pip-call-status-text" style="display: inline-flex; align-items: center; gap: 6px;">FaceTime Live <svg class="kulfi-icon icon-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
+        </div>
+        <div class="pip-header-actions">
+          <span class="pip-timer" id="pip-call-duration">00:00</span>
+          <span class="pip-mini-badge" id="pip-partner-muted-badge" title="Partner Muted" style="display: none;"><svg class="kulfi-icon icon-mic" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z"/></svg></span>
+          <button type="button" class="pip-btn-mini" id="btn-pip-minimize" title="Minimize to Floating Bubble"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"/></svg></button>
+        </div>
+      </div>
+
+      <div class="pip-video-stage">
+
+        <video id="call-remote-video" class="pip-remote-video" autoplay playsinline></video>
+
+        <div id="pip-partner-cam-off-screen" class="pip-cam-off-screen" style="display: none;">
+          <img src="./assets/characters/pairing_partner_avatar.png" class="pip-avatar-off" alt="Partner">
+          <span>Partner Cam Off</span>
+        </div>
+
+        <div class="pip-local-inset">
+          <video id="call-local-video" class="pip-local-video" autoplay playsinline muted></video>
+        </div>
+      </div>
+
+      <div class="pip-toolbar">
+        <button type="button" class="pip-action-btn" id="btn-pip-toggle-mic" title="Toggle Microphone"><svg class="kulfi-icon icon-mic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg> Mic</button>
+        <button type="button" class="pip-action-btn" id="btn-pip-toggle-cam" title="Toggle Video Camera"><svg class="kulfi-icon icon-video" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg> Cam On</button>
+        <button type="button" class="pip-action-btn" id="btn-pip-open-chat" title="Open In-Game Whispers"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg> Chat</button>
+        <button type="button" class="pip-action-btn pip-end-btn" id="btn-pip-end-call" title="End Call"><svg class="kulfi-icon icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> End</button>
+      </div>
+    </div>
+
+    <div id="gaming-squad-hud" class="gaming-squad-hud" style="display: none;">
+      <div class="squad-avatar-wrap">
+        <div class="squad-pulse-ring pulsing" id="squad-waveform-ring"></div>
+        <img src="./assets/characters/pairing_partner_avatar.png" class="squad-avatar-img" alt="Partner">
+        <span class="squad-mic-status-icon"><svg class="kulfi-icon icon-mic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span>
+      </div>
+      <div class="squad-info">
+        <div class="squad-name" id="squad-hud-partner-name">Partner</div>
+        <div class="squad-meta">
+          <span id="squad-hud-status">Voice Live</span> · <span id="squad-call-duration">00:00</span>
+        </div>
+      </div>
+      <div class="squad-controls">
+        <button type="button" class="squad-ctrl-btn" id="btn-squad-mic" title="Mute Microphone"><svg class="kulfi-icon icon-mic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></button>
+        <button type="button" class="squad-ctrl-btn" id="btn-squad-deafen" title="Deafen Audio"><svg class="kulfi-icon icon-volume" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+        <button type="button" class="squad-ctrl-btn" id="btn-squad-chat" title="In-Game Quick Whispers"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></button>
+        <button type="button" class="squad-ctrl-btn" id="btn-squad-expand" title="Switch to Video PIP"><svg class="kulfi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+        <button type="button" class="squad-ctrl-btn squad-end-btn" id="btn-squad-end" title="Leave Squad Call"><svg class="kulfi-icon icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>
+      </div>
+    </div>
+
+    <div id="ingame-chat-drawer" class="ingame-chat-drawer">
+      <div class="ingame-chat-header">
+        <div class="ingame-chat-title">
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><svg class="kulfi-icon icon-chat" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg> In-Game Whispers</span>
+          <span class="badge" style="font-size: 10px; background: rgba(0,185,126,0.2); color: var(--accent-green);">E2EE P2P</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-ingame-chat" style="padding: 4px;">&times;</button>
+      </div>
+
+      <div class="ingame-quick-pills-row">
+        <button type="button" class="ingame-quick-pill" data-text="I love you!"><svg class="kulfi-icon icon-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> I love you!</button>
+        <button type="button" class="ingame-quick-pill" data-text="Good move!"><svg class="kulfi-icon icon-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 23c-4.97 0-9-3.58-9-8 0-3.62 2.65-6.84 4.5-9.5.37-.53 1.12-.66 1.63-.27.2.15.33.37.37.62.36 2.38 1.83 4.15 3.5 4.15 1.5 0 2.5-1.5 2-3.5-.18-.73.4-1.5 1.17-1.5.35 0 .69.15.93.4 2.45 2.56 3.9 6.07 3.9 9.6 0 4.42-4.03 8-9 8z"/></svg> Good move!</button>
+        <button type="button" class="ingame-quick-pill" data-text="Your turn darling"><svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 6.17 3 8l4.17 1.83L9 14l1.83-4.17L15 8l-4.17-1.83L9 2zm8 8l-1.08 2.42L13.5 13.5l2.42 1.08L17 17l1.08-2.42 2.42-1.08-2.42-1.08L17 10zm-3 8l-.72 1.61L11.67 20.33l1.61.72L14 22.67l.72-1.61 1.61-.72-1.61-.72L14 18z"/></svg> Your turn darling</button>
+        <button type="button" class="ingame-quick-pill" data-text="Thinking..."><svg class="kulfi-icon icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg> Thinking...</button>
+        <button type="button" class="ingame-quick-pill" data-text="Haha so cute!"><svg class="kulfi-icon icon-smile" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg> Haha so cute!</button>
+      </div>
+
+      <div class="ingame-chat-messages" id="ingame-chat-messages-list">
+
+      </div>
+
+      <form id="ingame-chat-form" class="ingame-chat-input-bar">
+        <input type="text" id="ingame-chat-input" class="chat-input" placeholder="Whisper while playing..." autocomplete="off">
+        <button type="submit" class="btn btn-primary btn-sm" style="padding: 8px 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">Send <svg class="kulfi-icon icon-rocket" viewBox="0 0 24 24" fill="currentColor"><path d="M13.13 2.06c-.45-.48-1.21-.48-1.66 0C8.42 5.31 6.5 9.77 6.5 14c0 1.95.53 3.77 1.44 5.34l-2.88 2.88a1 1 0 0 0 1.41 1.41l2.88-2.88C10.9 21.66 12.63 22.14 14.5 22.14c4.23 0 8.69-1.92 11.94-4.97.48-.45.48-1.21 0-1.66-3.05-3.25-4.97-7.71-4.97-11.94 0-1.87-.48-3.6-1.39-5.15l-2.88 2.88a1 1 0 0 0 1.41 1.41l2.88-2.88c-1.57-.91-3.39-1.44-5.36-1.44-1.02 0-2.02.16-2.96.47zm.87 9.94a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></button>
+      </form>
+    </div>
+
+    <div id="ingame-floating-speech-bubble" class="ingame-speech-bubble">
+      <div class="speech-author" id="ingame-speech-author">Partner</div>
+      <div class="speech-text" id="ingame-speech-text">Message preview...</div>
+    </div>
+
+    <div class="game-modal" id="modal-incoming-call" role="dialog" aria-modal="true" aria-label="Incoming Call">
+      <div class="modal-header" style="max-width: 440px; border-bottom: none; padding-bottom: 0;">
+        <span class="badge category-badge" id="incoming-call-type-badge" style="background: rgba(0, 185, 126, 0.2); color: var(--accent-green); display: inline-flex; align-items: center; gap: 6px;"><svg class="kulfi-icon icon-video" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg> FaceTime Call</span>
+      </div>
+      <div class="modal-body text-center" style="max-width: 440px; padding: 24px 24px 30px; border-top: none;">
+        <div style="position: relative; width: 96px; height: 96px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;">
+          <div class="call-pulse-ring"></div>
+          <img src="./assets/characters/pairing_partner_avatar.png" id="incoming-caller-avatar" style="width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--accent-warm); position: relative; z-index: 2;" alt="Caller">
+        </div>
+        <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px;" id="incoming-caller-name">Your Partner</h3>
+        <p class="small text-muted mb-4" id="incoming-call-subtitle" style="font-size: 13.5px;">is calling your private couple space...</p>
+
+        <div style="display: flex; gap: 10px; width: 100%;">
+          <button type="button" class="btn btn-outline btn-large" id="btn-decline-call" style="flex: 1; color: var(--accent-coral); border-color: rgba(255,88,88,0.3); font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            Decline <svg class="kulfi-icon icon-cross" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+          <button type="button" class="btn btn-secondary btn-large" id="btn-accept-call-voice" style="flex: 1; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            Voice <svg class="kulfi-icon icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary btn-large" id="btn-accept-call-video" style="flex: 1.2; font-weight: 700; font-size: 13.5px; background: linear-gradient(135deg, #ff8f1f, #ff5858); display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            FaceTime <svg class="kulfi-icon icon-video" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./app.js?v=53.0"></script>
+</body>
+</html>

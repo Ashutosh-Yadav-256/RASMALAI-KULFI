@@ -1,0 +1,16 @@
+{
+  "name": "rasmalai-web",
+  "version": "1.0.0",
+  "description": "Rasmalai: Games for Couples Web Application",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "ws": "^8.22.0"
+  }
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Elegant frosted white anniversary mini-cake decorated with pink sugar pearls, two lit candles, and twin dessert forks">
+  <defs>
+    <linearGradient id="cj_43_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8bbd0"/>
+      <stop offset="100%" stop-color="#fff3e0"/>
+    </linearGradient>
+    <linearGradient id="cj_43_ground" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5d4037"/>
+      <stop offset="100%" stop-color="#8d6e63"/>
+    </linearGradient>
+    <radialGradient id="cj_43_sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e91e63" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffd54f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cj_43_glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  
+  <rect width="1600" height="1000" fill="url(#cj_43_sky)"/>
+
+  
+  <circle cx="471" cy="320" r="140" fill="url(#cj_43_sun)" filter="url(#cj_43_glow)"/>
+  <circle cx="471" cy="320" r="56" fill="#e91e63" opacity="0.8"/>
+
+  
+  <path d="M0,570 Q400,450 800,600 T1600,490 L1600,1000 L0,1000 Z" fill="#5d4037" opacity="0.6"/>
+  <path d="M0,725 Q500,635 1000,765 T1600,685 L1600,1000 L0,1000 Z" fill="#5d4037" opacity="0.85"/>
+
+  
+  <rect x="0" y="780" width="1600" height="220" fill="url(#cj_43_ground)"/>
+
+  
+  <g id="cj_43_focal" transform="translate(270, 455)">
+    
+    <ellipse cx="550" cy="380" rx="420" ry="80" fill="#8d6e63" opacity="0.95"/>
+    <rect x="250" y="320" width="600" height="70" rx="16" fill="#8d6e63"/>
+
+    
+    <circle cx="420" cy="270" r="45" fill="#e91e63" opacity="0.9"/>
+    <path d="M380,270 Q420,220 460,270 L450,330 L390,330 Z" fill="#ffd54f" opacity="0.95"/>
+    
+    
+    <path d="M550,220 C530,180 470,180 470,240 C470,300 550,340 550,370 C550,340 630,300 630,240 C630,180 570,180 550,220 Z" fill="#e91e63" opacity="0.85"/>
+
+    
+    <circle cx="680" cy="270" r="45" fill="#e91e63" opacity="0.9"/>
+    <path d="M640,270 Q680,220 720,270 L710,330 L650,330 Z" fill="#ffd54f" opacity="0.95"/>
+
+    
+    <circle cx="550" cy="180" r="16" fill="#fff" opacity="0.9"/>
+    <circle cx="550" cy="180" r="38" fill="#e91e63" opacity="0.4" filter="url(#cj_43_glow)"/>
+  </g>
+
+  
+  <g opacity="0.75">
+    <circle cx="200" cy="309" r="8" fill="#e91e63"/>
+    <circle cx="450" cy="291" r="6" fill="#ffd54f"/>
+    <circle cx="780" cy="217" r="10" fill="#e91e63"/>
+    <circle cx="1120" cy="399" r="7" fill="#ffd54f"/>
+    <circle cx="1380" cy="307" r="9" fill="#e91e63"/>
+  </g>
+
+  
+  <rect width="1600" height="1000" fill="none" stroke="#5d4037" stroke-width="2" opacity="0.2"/>
+</svg>

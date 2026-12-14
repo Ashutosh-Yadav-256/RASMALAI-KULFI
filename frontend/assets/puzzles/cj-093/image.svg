@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Magnificent birch wood wedding arbor draped in white chiffon, garden roses, and eucalyptus above a petal aisle">
+  <defs>
+    <linearGradient id="cj_93_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fce4ec"/>
+      <stop offset="100%" stop-color="#fff8e1"/>
+    </linearGradient>
+    <linearGradient id="cj_93_ground" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#33691e"/>
+      <stop offset="100%" stop-color="#558b2f"/>
+    </linearGradient>
+    <radialGradient id="cj_93_sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f06292" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cj_93_glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  
+  <rect width="1600" height="1000" fill="url(#cj_93_sky)"/>
+
+  
+  <circle cx="321" cy="320" r="100" fill="url(#cj_93_sun)" filter="url(#cj_93_glow)"/>
+  <circle cx="321" cy="320" r="40" fill="#f06292" opacity="0.8"/>
+
+  
+  <path d="M0,590 Q400,470 800,620 T1600,510 L1600,1000 L0,1000 Z" fill="#33691e" opacity="0.6"/>
+  <path d="M0,725 Q500,635 1000,765 T1600,685 L1600,1000 L0,1000 Z" fill="#33691e" opacity="0.85"/>
+
+  
+  <rect x="0" y="780" width="1600" height="220" fill="url(#cj_93_ground)"/>
+
+  
+  <g id="cj_93_focal" transform="translate(310, 405)">
+    
+    <ellipse cx="550" cy="380" rx="420" ry="80" fill="#558b2f" opacity="0.95"/>
+    <rect x="250" y="320" width="600" height="70" rx="16" fill="#558b2f"/>
+
+    
+    <circle cx="420" cy="270" r="45" fill="#f06292" opacity="0.9"/>
+    <path d="M380,270 Q420,220 460,270 L450,330 L390,330 Z" fill="#ffffff" opacity="0.95"/>
+    
+    
+    <path d="M550,220 C530,180 470,180 470,240 C470,300 550,340 550,370 C550,340 630,300 630,240 C630,180 570,180 550,220 Z" fill="#f06292" opacity="0.85"/>
+
+    
+    <circle cx="680" cy="270" r="45" fill="#f06292" opacity="0.9"/>
+    <path d="M640,270 Q680,220 720,270 L710,330 L650,330 Z" fill="#ffffff" opacity="0.95"/>
+
+    
+    <circle cx="550" cy="180" r="16" fill="#fff" opacity="0.9"/>
+    <circle cx="550" cy="180" r="38" fill="#f06292" opacity="0.4" filter="url(#cj_93_glow)"/>
+  </g>
+
+  
+  <g opacity="0.75">
+    <circle cx="200" cy="159" r="8" fill="#f06292"/>
+    <circle cx="450" cy="421" r="6" fill="#ffffff"/>
+    <circle cx="780" cy="207" r="10" fill="#f06292"/>
+    <circle cx="1120" cy="349" r="7" fill="#ffffff"/>
+    <circle cx="1380" cy="217" r="9" fill="#f06292"/>
+  </g>
+
+  
+  <rect width="1600" height="1000" fill="none" stroke="#33691e" stroke-width="2" opacity="0.2"/>
+</svg>
